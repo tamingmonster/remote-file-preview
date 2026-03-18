@@ -1,5 +1,4 @@
 import { FileBrowser } from '@/components/FileBrowser';
-import { Logo } from '@/components/Logo';
 
 export default function Home() {
   return (
