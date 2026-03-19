@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ChevronRight, ArrowLeft, Download } from 'lucide-react';
+import { ArrowLeft, Download, FileText } from 'lucide-react';
 import { MarkdownViewer } from '@/components/MarkdownViewer';
-import { Logo } from '@/components/Logo';
 
 interface PageProps {
   params: {
@@ -38,79 +37,64 @@ export default function ReadPage({ params }: PageProps) {
 
   const breadcrumbs = path.split('/');
   const parentPath = breadcrumbs.slice(0, -1).join('/');
+  const fileName = breadcrumbs[breadcrumbs.length - 1];
 
   return (
-    <main className="min-h-screen bg-[#FFF9F5] font-sans selection:bg-orange-200">
-      <div className="bg-white/80 backdrop-blur-md border-b border-orange-100 sticky top-0 z-10 shadow-sm">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Link 
-              href={parentPath ? `/browse/${parentPath}` : '/'}
-              className="p-2 hover:bg-orange-50 rounded-xl transition-colors text-orange-400 hover:text-orange-600"
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </Link>
-            
-            <nav className="flex items-center text-sm text-gray-500 overflow-x-auto whitespace-nowrap">
-              <Link 
-                href="/" 
-                className="hover:opacity-80 transition-opacity flex items-center gap-2 mr-2"
-              >
-                <Logo size="sm" showText={false} />
-                <span className="font-bold text-gray-800 hover:text-orange-500 transition-colors">Home</span>
-              </Link>
-              {breadcrumbs.map((part, index) => {
-                const isLast = index === breadcrumbs.length - 1;
-                const partPath = breadcrumbs.slice(0, index + 1).join('/');
-                return (
-                  <div key={partPath} className="flex items-center">
-                    <ChevronRight className="w-4 h-4 mx-1 text-orange-300" />
-                    {isLast ? (
-                      <span className="font-bold text-gray-800 bg-orange-100 px-3 py-1 rounded-full border border-orange-200">{decodeURIComponent(part)}</span>
-                    ) : (
-                      <Link 
-                        href={`/browse/${partPath}`}
-                        className="hover:text-orange-500 transition-colors font-medium"
-                      >
-                        {decodeURIComponent(part)}
-                      </Link>
-                    )}
-                  </div>
-                );
-              })}
-            </nav>
-          </div>
-          
-          <div className="flex items-center">
-            <button
-              onClick={() => {
-                window.open(`/api/download?path=${encodeURIComponent(path)}`, '_blank');
-              }}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-400 to-pink-400 text-white rounded-xl hover:opacity-90 transition-opacity text-sm font-medium shadow-sm hover:shadow-md"
-              title="Download file"
-            >
-              <Download className="w-4 h-4" />
-              Download
-            </button>
+    <main className="min-h-screen font-sans selection:bg-vintage-accent selection:text-white pb-24">
+      {/* Elegant minimalist header */}
+      <header className="max-w-3xl mx-auto px-6 py-12 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-vintage-300/50">
+        <div className="flex items-center gap-4">
+          <Link 
+            href={parentPath ? `/browse/${parentPath}` : '/'}
+            className="w-10 h-10 rounded-full border border-vintage-400 flex items-center justify-center text-vintage-800 hover:bg-vintage-900 hover:text-vintage-50 transition-colors group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+          </Link>
+          <div>
+            <h1 className="font-serif text-2xl text-vintage-900 tracking-tight">{decodeURIComponent(fileName)}</h1>
+            <p className="text-xs font-sans uppercase tracking-widest text-vintage-700 mt-1">Document Reader</p>
           </div>
         </div>
-      </div>
+        
+        <button
+          onClick={() => {
+            window.open(`/api/download?path=${encodeURIComponent(path)}`, '_blank');
+          }}
+          className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-full border border-vintage-900 text-xs font-sans uppercase tracking-widest text-vintage-900 hover:bg-vintage-900 hover:text-vintage-50 transition-colors w-full md:w-auto"
+          title="Download file"
+        >
+          <Download className="w-3 h-3" />
+          Download
+        </button>
+      </header>
 
-      <div className="max-w-4xl mx-auto p-6 md:p-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 mt-12 relative z-10">
         {loading ? (
-          <div className="flex flex-col gap-4 animate-pulse">
-            <div className="h-8 bg-orange-100 rounded-xl w-3/4"></div>
-            <div className="h-4 bg-orange-50 rounded-lg w-full"></div>
-            <div className="h-4 bg-orange-50 rounded-lg w-full"></div>
-            <div className="h-4 bg-orange-50 rounded-lg w-2/3"></div>
+          <div className="flex flex-col gap-6 animate-pulse opacity-60">
+            <div className="h-10 bg-vintage-300/30 rounded w-3/4"></div>
+            <div className="space-y-3 mt-8">
+              <div className="h-4 bg-vintage-200/50 rounded w-full"></div>
+              <div className="h-4 bg-vintage-200/50 rounded w-full"></div>
+              <div className="h-4 bg-vintage-200/50 rounded w-5/6"></div>
+            </div>
+            <div className="space-y-3 mt-8">
+              <div className="h-4 bg-vintage-200/50 rounded w-full"></div>
+              <div className="h-4 bg-vintage-200/50 rounded w-4/5"></div>
+            </div>
           </div>
         ) : error ? (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-2xl flex items-center gap-3">
-            <span>😿</span> {error}
+          <div className="bg-red-50/50 border border-red-200/50 text-red-800 px-6 py-8 rounded-xl flex flex-col items-center justify-center text-center gap-4">
+            <FileText className="w-8 h-8 opacity-50" />
+            <div>
+              <p className="font-serif text-lg">Unable to read file</p>
+              <p className="text-sm font-sans mt-1 opacity-80">{error}</p>
+            </div>
           </div>
         ) : (
-          <div className="bg-white rounded-3xl border border-orange-100 shadow-sm p-8 md:p-12">
-            <MarkdownViewer content={content} />
+          <div className="relative py-8">
+            <div className="relative z-10">
+              <MarkdownViewer content={content} />
+            </div>
           </div>
         )}
       </div>

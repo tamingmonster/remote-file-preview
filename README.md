@@ -69,8 +69,11 @@ DOCS_ROOT=/path/to/your/docs npm run dev
 2. **上传文件**
    将生成的 `.next/standalone/` 文件夹中的所有内容上传到服务器的目标目录（例如 `/var/www/remote-file-preview`）：
    ```bash
-   # 示例命令（请替换为实际 IP 和路径）
-   scp -r .next/standalone/* user@your-server-ip:/var/www/remote-file-preview/
+   # 示例命令（请替换为实际 IP 和路径，使用 . 代表目录下的所有文件包括隐藏文件）
+   scp -r .next/standalone/. user@your-server-ip:/var/www/remote-file-preview/
+   
+   # 或者使用 rsync (推荐)：
+   # rsync -avz --delete .next/standalone/ user@your-server-ip:/var/www/remote-file-preview/
    ```
 
 3. **启动服务 (服务器端)**
@@ -100,7 +103,7 @@ DOCS_ROOT=/path/to/your/docs npm run dev
 2. **上传新文件**
    覆盖服务器上的旧文件：
    ```bash
-   scp -r .next/standalone/* user@your-server-ip:/var/www/remote-file-preview/
+   scp -r .next/standalone/. user@your-server-ip:/var/www/remote-file-preview/
    ```
 
 3. **重载服务 (服务器端)**

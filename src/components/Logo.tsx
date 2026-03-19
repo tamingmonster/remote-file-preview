@@ -14,7 +14,7 @@ export function Logo({ className, showText = true, size = 'md' }: LogoProps) {
 
   return (
     <Link href="/" className={cn("flex items-center gap-2 hover:scale-105 transition-transform duration-200", className)}>
-      <div className={cn("relative bg-[#FF9F1C] rounded-xl flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] overflow-hidden", sizeClasses)}>
+      <div className={cn("relative bg-[#FF9F1C] rounded-xl flex items-center justify-center overflow-hidden", sizeClasses)}>
         <Image 
           src="/cat_icon.svg" 
           alt="Cat Logo" 
